@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Lecture 2 - Rocket staging; range of aircraft; climb &amp; acceleration &#8212; A Moderate Rocket Engine Design</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css?v=6644e6bb" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'PropulsionMIT_L2';</script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="Lecture 1 - Rocket Equation; Gravity Loss; Optimum Acceleration" href="PropulsionMIT_L1.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="A Moderate Rocket Engine Design - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="A Moderate Rocket Engine Design - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="intro.html">
+                    A Moderate Rocket Engine Design
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="Orion.html">Orion Engine</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="Orion_mission.html">Mission Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Orion_1storder.html">1st Order Design of Launch Vehicle</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="PropulsionMIT.html">Introduction To Propulsion Systems (MIT OCW)</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="PropulsionMIT_L1.html">Lecture 1 - Rocket Equation; Gravity Loss; Optimum Acceleration</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Lecture 2 - Rocket staging; range of aircraft; climb &amp; acceleration</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2FPropulsionMIT_L2.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/PropulsionMIT_L2.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Lecture 2 - Rocket staging; range of aircraft; climb & acceleration</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rocket-equation">1) Rocket Equation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gravity-loss-optimum-acceleration">2) Gravity Loss &amp; Optimum Acceleration</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="lecture-2-rocket-staging-range-of-aircraft-climb-acceleration">
+<h1>Lecture 2 - Rocket staging; range of aircraft; climb &amp; acceleration<a class="headerlink" href="#lecture-2-rocket-staging-range-of-aircraft-climb-acceleration" title="Link to this heading">#</a></h1>
+<section id="rocket-equation">
+<h2>1) Rocket Equation<a class="headerlink" href="#rocket-equation" title="Link to this heading">#</a></h2>
+<p>A rocket is a propulsive device that produces a thrust force <span class="math notranslate nohighlight">\(F\)</span> on a vehicle by ejecting mass a high relative velocity <span class="math notranslate nohighlight">\(c\)</span>. This force is simply equal to the rate of momentum outflow from a control volume that encloses the vehicle. If <span class="math notranslate nohighlight">\(\dot{m}\)</span> is the mass expulsion rate, we then find</p>
+<div class="math notranslate nohighlight" id="equation-eq1-1">
+<span class="eqno">(14)<a class="headerlink" href="#equation-eq1-1" title="Link to this equation">#</a></span>\[
+F=\dot{m}c 
+\]</div>
+<p>This is a particularly useful result because <span class="math notranslate nohighlight">\(c\)</span> and <span class="math notranslate nohighlight">\(\dot{m}\)</span> are insensitive to the operating environment of the rocket. In more detail, <span class="math notranslate nohighlight">\(c\)</span> is not necessarily the velocity of the expelled mass as it leaves the rocket’s exit plane, because the pressure field may continue accelerating this mass for some distance. In that case, <span class="math notranslate nohighlight">\(c\)</span> represents the limiting “far field velocity of the ejected mass.</p>
+<p>For a rocket-powered vehicle in a vertical launch from the Earth as shown in <a class="reference internal" href="#l1-1"><span class="std std-numref">Fig. 2</span></a></p>
+<figure class="align-default" id="l1-1">
+<a class="reference internal image-reference" href="_images/L1-1_engine.png"><img alt="_images/L1-1_engine.png" src="_images/L1-1_engine.png" style="height: 250px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 2 </span><span class="caption-text">A rocket-powered vehicle</span><a class="headerlink" href="#l1-1" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="math notranslate nohighlight">
+\[
+m\dfrac{dv}{dt}=-c\dfrac{dm}{dt}-mg \rightarrow dv = -c\dfrac{dm}{m}-gdt
+\]</div>
+<div class="math notranslate nohighlight" id="equation-eq1-2">
+<span class="eqno">(15)<a class="headerlink" href="#equation-eq1-2" title="Link to this equation">#</a></span>\[
+\int_{0}^{1} c(h)\frac{dm}{m}-\int_{0}^{t}g(h)dt; \: h=\int_{0}^{t}vdt
+\]</div>
+<p>As indicated, both c and g are functions of h. In the case of c, the dependence is through
+the atmospheric pressure, p0, an effect we will explore in detail later. The atmospheric
+pressure varies with weather and with temperature, but a rule of thumb is:</p>
+<div class="math notranslate nohighlight" id="equation-eq1-3">
+<span class="eqno">(16)<a class="headerlink" href="#equation-eq1-3" title="Link to this equation">#</a></span>\[
+\frac{p_0}{p_0(r_E)}=e^{-\frac{r-r_E}{6.68}}r-r_E=km
+\]</div>
+<p>In fact the pressure variation is much more important in the context of aircraft engines,
+whose thrust is essentially proportional to the atmospheric density, other factors being
+equal.</p>
+<p>The gravitational attraction varies as <span class="math notranslate nohighlight">\(g(r)=g_E(r_E/r)^2\)</span>, where <span class="math notranslate nohighlight">\(r_E\)</span> is the Earth’s radius, <span class="math notranslate nohighlight">\(r=r_E+h\)</span> and <span class="math notranslate nohighlight">\(g_E\)</span> is the gravitational acceleration at the Earth’s surface. Since rockets typically operate for a short time only, <span class="math notranslate nohighlight">\(g\)</span> may be taken here as a constant to a good approximation.</p>
+<p>If as a first approximation we take <span class="math notranslate nohighlight">\(c\)</span> and <span class="math notranslate nohighlight">\(g\)</span> constant we can integrate the rocket equation to get:</p>
+<div class="math notranslate nohighlight" id="equation-eq1-4">
+<span class="eqno">(17)<a class="headerlink" href="#equation-eq1-4" title="Link to this equation">#</a></span>\[
+v-v_0=-c\,ln\dfrac{m(t)}{m_0}-gt
+\]</div>
+<p>and this is the usual form of the <u>Rocket Equation</u>. Remember that it applies to a <u>vertical launch</u>. For other flight paths the last term changes. Also remember that we have neglected atmospheric drag forces (this last approximation is valid for large rockets, but may not be for smaller vehicles, which have more area per unit volume).</p>
+</section>
+<section id="gravity-loss-optimum-acceleration">
+<h2>2) Gravity Loss &amp; Optimum Acceleration<a class="headerlink" href="#gravity-loss-optimum-acceleration" title="Link to this heading">#</a></h2>
+<p>As we will see, it is helpful to express this relation as one for the mass ratio in terms of the velocity change, since it is the latter that is set by the mission, e.g. launch to LEO. But this leaves <span class="math notranslate nohighlight">\(gt\)</span> to be determined. If we make the additional assumption that <span class="math notranslate nohighlight">\(\dot{m}\)</span> = constant, then</p>
+<div class="math notranslate nohighlight" id="equation-eq1-5">
+<span class="eqno">(18)<a class="headerlink" href="#equation-eq1-5" title="Link to this equation">#</a></span>\[
+m_0-m(t)=\dot{m}t=\frac{F}{c}t=\frac{m_0a_0}{c}t
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(a_0\)</span> is the “initial acceleration”, defined as the thrust divided by the initial mass.
+Note that <span class="math notranslate nohighlight">\(a_0&gt;g\)</span> for achieving takeoff.</p>
+<p>So now we can eliminate <span class="math notranslate nohighlight">\(t\)</span>, to find</p>
+<div class="math notranslate nohighlight" id="equation-eq1-6">
+<span class="eqno">(19)<a class="headerlink" href="#equation-eq1-6" title="Link to this equation">#</a></span>\[
+\frac{v-v_0}{c}=-\ln\frac{m(t)}{m_0}-\frac{g}{a_0}\left[ 1-\frac{m(t)}{m_0} \right]
+\]</div>
+<p>This is an (implicit) equation for <span class="math notranslate nohighlight">\(\dfrac{m(t)}{m_0}\)</span> in terms of <span class="math notranslate nohighlight">\(\dfrac{v-v_0}{c}\)</span>, with the initial acceleration <span class="math notranslate nohighlight">\(a_0\)</span> as a <u>parameter</u>.</p>
+<p>The last term is often termed the”gravity loss”, since it is the reduction in velocity increment that the vehicle suffers due to the (downward) acceleration of gravity. As <span class="math notranslate nohighlight">\(a_0\)</span> increases, the gravity loss decreases, since the time over which gravity acts is reduced. So why not use a very large <span class="math notranslate nohighlight">\(a_0\)</span> to get the largest possible <span class="math notranslate nohighlight">\(\dfrac{v-v_0}{c}\)</span> for a given <span class="math notranslate nohighlight">\(\dfrac{m(t)}{m_0}\)</span>? To see why we must examine the effect of the acceleration on the mass of the propulsion system. We divide the mass of the rocket into parts:</p>
+<div class="math notranslate nohighlight" id="equation-eq1-7">
+<span class="eqno">(20)<a class="headerlink" href="#equation-eq1-7" title="Link to this equation">#</a></span>\[
+m_0 = m_{struc} + m_{eng} + m_{pay} + m_{prop}
+\]</div>
+<p>When all the propellant has been expended, at the time <span class="math notranslate nohighlight">\(t_b\)</span>, <span class="math notranslate nohighlight">\(m(t_b) = m_{struc} + m_{eng} + m_{pay}\)</span>, or as a fraction of initial mass</p>
+<div class="math notranslate nohighlight" id="equation-eq1-8">
+<span class="eqno">(21)<a class="headerlink" href="#equation-eq1-8" title="Link to this equation">#</a></span>\[
+\frac{m(t_b)}{m_0}=\frac{m_0-m_{prop}}{m_0}=1-\frac{m_{prop}}{m_0} \equiv 1-m'_{prop}
+\]</div>
+<p>Here the prime on the propellant fraction indicates that it is divided by <span class="math notranslate nohighlight">\(m_0\)</span>, i.e. is the fraction of the initial mass represented by the propellant.</p>
+<p>Clearly, the smaller <span class="math notranslate nohighlight">\(\dfrac{m(t)}{m_0}\)</span> or the closer <span class="math notranslate nohighlight">\(m'_{prop}\)</span> is to 1, the larger the <span class="math notranslate nohighlight">\(\dfrac{v-v_0}{c}\)</span> that can be achieved. But the limit is set by:</p>
+<div class="math notranslate nohighlight" id="equation-eq1-9">
+<span class="eqno">(22)<a class="headerlink" href="#equation-eq1-9" title="Link to this equation">#</a></span>\[
+\frac{m(t_b)}{m_0}=1-m'_{prop}=m'_{struct}+m'_{eng}+m'_{pay}
+\]</div>
+<p>We want to design the components of our vehicle so that <span class="math notranslate nohighlight">\(m'_{struct}\)</span> and <span class="math notranslate nohighlight">\(m'_{eng}\)</span> are as small as
+possible, given the loads and available technology.</p>
+<p>The engine mass is proportional to the thrust it develops; define</p>
+<div class="math notranslate nohighlight" id="equation-eq1-10">
+<span class="eqno">(23)<a class="headerlink" href="#equation-eq1-10" title="Link to this equation">#</a></span>\[
+\alpha=\frac{Engine\:Weight}{Thrust}=\frac{m_{eng}}{F}=\frac{m_{eng}}{m_0(a_0/g)}=\frac{m'_{eng}}{n}
+\]</div>
+<p>where we call for short <span class="math notranslate nohighlight">\(a_0/g=n\)</span>. Notice that this is the number of “g’s” due to thrust only, while the more commonly used g-number (the specific downwards force felt by a pilot) includes gravity and would be n+1.</p>
+<p>We now have <span class="math notranslate nohighlight">\(m'(t_b)=m'_{pay}+m'_{str}+n\alpha\)</span>, and the rocket equation becomes</p>
+<div class="math notranslate nohighlight" id="equation-eq1-11">
+<span class="eqno">(24)<a class="headerlink" href="#equation-eq1-11" title="Link to this equation">#</a></span>\[
+v_b-v_0=-c\,\ln(m'_{pay}+m'_{str}+n\alpha)-(\frac{1-m'_{pay}-m'_{str}}{n}-\alpha)
+\]</div>
+<p>We notice here that the logarithmic term (the ideal velocity increment) decreases with <span class="math notranslate nohighlight">\(n\)</span> (heavy engine), but the last parenthesis (the gravity loss) decreases with <span class="math notranslate nohighlight">\(n\)</span> (reduced burn time). We can optimize the choice of initial acceleration by differentiating wrt to <span class="math notranslate nohighlight">\(n\)</span>:</p>
+<div class="math notranslate nohighlight" id="equation-eq1-12">
+<span class="eqno">(25)<a class="headerlink" href="#equation-eq1-12" title="Link to this equation">#</a></span>\[
+-\frac{\alpha}{m'_{pay}+m'_{str}+n\alpha}+\frac{1-m'_{pay}-m'_{str}}{n^2}=0
+\]</div>
+<p>which is a quadratic equation with the solution</p>
+<div class="math notranslate nohighlight" id="equation-eq1-13">
+<span class="eqno">(26)<a class="headerlink" href="#equation-eq1-13" title="Link to this equation">#</a></span>\[
+n_opt=\frac{1-m'_{pay}-m'_{str}}{2}+\sqrt{(\frac{1-m'_{pay}-m'_{str}}{2})^2 + 
+\frac{(m'_{pay}+m'_{str})(1-m'_{pay}-m'_{str})}{\alpha}} 
+\]</div>
+<p>Some reasonable estimates are:</p>
+<div class="math notranslate nohighlight">
+\[
+m'_{struct} \approx 0.1 \:;\: \alpha=0.02
+\]</div>
+<p>For these values, Fig. 1 shows how the actual velocity increment varies with <span class="math notranslate nohighlight">\(n=a_0/g\)</span> for a range of payload fractions. The optima are clearly visible, and can be obtained from the graph or calculated from our quadratic solution. These <span class="math notranslate nohighlight">\(n_{opt}\)</span> values, and the associated maximum velocity increments, are shown in Fig. 2. Interestingly, <span class="math notranslate nohighlight">\(n_{opt}\)</span> varies little, and
+stays in the range from 3 to 4, familiar to astronauts. The velocity increment is usually set
+by the mission requirement, e.g. to get to LEO, and Fig. 2 illustrates how small the payload fraction becomes if this required velocity increment exceeds the jet velocity <span class="math notranslate nohighlight">\(c\)</span> (in fact, for this example, <span class="math notranslate nohighlight">\(m'_0= 0\)</span> for <span class="math notranslate nohighlight">\((v-v_0) \simeq 1.5\)</span> ).</p>
+<p>This optimization has considered only the effects of the “gravity loss” and the engine weight on the choice of <span class="math notranslate nohighlight">\(\dfrac{a_0}{g}\)</span> . If we include other effects, such as drag, we may get a different answer. A large value of <span class="math notranslate nohighlight">\(n\)</span> implies reaching high speeds at low altitudes, where air density is still high, and for small rockets this would generate large drag losses.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="PropulsionMIT_L1.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Lecture 1 - Rocket Equation; Gravity Loss; Optimum Acceleration</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#rocket-equation">1) Rocket Equation</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gravity-loss-optimum-acceleration">2) Gravity Loss &amp; Optimum Acceleration</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Nestor Castaneda
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
